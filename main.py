@@ -18,6 +18,9 @@ MAX_BYTES = 1024 * 1024
 
 
 def image_bytes():
+    # Decode the embedded winner and prove it is still that exact
+    # picture: same byte count, same sha256, complete JPEG framing,
+    # and inside the 1 MiB gate cap before anything is written.
     data = base64.b64decode(IMAGE_B64, validate=True)
     assert len(data) == EXPECTED_BYTES and len(data) <= MAX_BYTES
     assert hashlib.sha256(data).hexdigest() == EXPECTED_SHA256
